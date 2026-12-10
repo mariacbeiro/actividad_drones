@@ -604,12 +604,20 @@ def graficar_fronteras_pareto():
         key=int
     ):
 
-        figura, eje = plt.subplots(figsize=(10, 5))
+        # Creamos una figura con dos áreas:
+        # una para la gráfica y otra para las leyendas.
+        figura, (eje, eje_leyendas) = plt.subplots(
+            2,
+            1,
+            figsize=(10, 6),
+            gridspec_kw={
+                "height_ratios": [4, 1]
+            }
+        )
 
         grupo = fronteras[numero_destinos]
 
-        # Almacenamos los distintos números de recargas
-        # para construir posteriormente su leyenda.
+        # Almacenamos los distintos números de recargas.
         recargas_presentes = set()
 
         for algoritmo, estilo in ALGORITMOS.items():
@@ -638,16 +646,14 @@ def graficar_fronteras_pareto():
 
             recargas_presentes.update(recargas)
 
-            # Aumentamos el tamaño de los puntos
-            # en función del número de recargas.
+            # El tamaño representa el número de recargas.
             tamanos = [
                 60 + 50 * numero
                 for numero in recargas
             ]
 
-            # Utilizamos marcadores sin relleno para
-            # facilitar la identificación de soluciones
-            # coincidentes entre distintos algoritmos.
+            # Representamos las soluciones mediante
+            # marcadores sin relleno.
             eje.scatter(
                 distancias,
                 riesgos,
@@ -667,8 +673,7 @@ def graficar_fronteras_pareto():
         eje.set_xlabel("Distancia total (km)")
         eje.set_ylabel("Riesgo acumulado")
 
-        # Añadimos una cuadrícula para facilitar
-        # la interpretación de los resultados.
+        # Añadimos una cuadrícula.
         eje.grid(
             True,
             linestyle="--",
@@ -678,33 +683,41 @@ def graficar_fronteras_pareto():
         # Añadimos un margen alrededor de los puntos.
         eje.margins(0.10)
 
-        # ----------------------------------------------------
+        # Ocultamos los ejes del área de leyendas.
+        eje_leyendas.axis("off")
+
+                # ----------------------------------------------------
         # PRIMERA LEYENDA: ALGORITMOS
         # ----------------------------------------------------
 
-        # Situamos la leyenda fuera de la gráfica
-        # para evitar que oculte alguna solución.
-        leyenda_algoritmos = eje.legend(
+        # Recuperamos los marcadores y nombres originales.
+        elementos, etiquetas = eje.get_legend_handles_labels()
+
+        # Colocamos la leyenda en la parte inferior izquierda.
+        leyenda_algoritmos = eje_leyendas.legend(
+            handles=elementos,
+            labels=etiquetas,
             title="Algoritmos",
-            loc="upper left",
-            bbox_to_anchor=(1.02, 1)
+            loc="center left",
+            bbox_to_anchor=(0.02, 0.5),
+            ncol=1,
+            fontsize=9,
+            title_fontsize=10
         )
 
-        # Conservamos la primera leyenda al crear la segunda.
-        eje.add_artist(leyenda_algoritmos)
+        # Conservamos la primera leyenda.
+        eje_leyendas.add_artist(leyenda_algoritmos)
 
         # ----------------------------------------------------
         # SEGUNDA LEYENDA: NÚMERO DE RECARGAS
         # ----------------------------------------------------
 
-        # Inicializamos la lista de elementos de la leyenda.
         elementos_recargas = []
 
-        # Creamos un marcador para cada número de recargas
-        # presente en las soluciones representadas.
+        # Creamos un marcador por cada número de recargas.
         for numero in sorted(recargas_presentes):
 
-            elemento = eje.scatter(
+            elemento = eje_leyendas.scatter(
                 [],
                 [],
                 s=60 + 50 * numero,
@@ -716,23 +729,28 @@ def graficar_fronteras_pareto():
 
             elementos_recargas.append(elemento)
 
-        # Situamos la segunda leyenda debajo de la primera,
-        # también fuera del área de representación.
+        # Colocamos la segunda leyenda en la parte
+        # inferior derecha, separada de la primera.
         if elementos_recargas:
 
-            eje.legend(
+            eje_leyendas.legend(
                 handles=elementos_recargas,
                 title="Recargas",
-                loc="upper left",
-                bbox_to_anchor=(1.02, 0.65)
+                loc="center right",
+                bbox_to_anchor=(0.98, 0.5),
+                ncol=min(len(elementos_recargas), 5),
+                fontsize=9,
+                title_fontsize=10
             )
 
-        # Guardamos la gráfica en PNG y SVG.
+        # Ajustamos la distribución de la figura.
+        figura.tight_layout()
+
+        # Guardamos las imágenes en su ubicación habitual.
         guardar_grafica(
             figura,
             f"05_pareto_{numero_destinos}"
         )
-
 
 # ============================================================
 # 9. PROGRAMA PRINCIPAL

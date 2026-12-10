@@ -1,0 +1,36 @@
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Archivos de editores
+.vscode/
+.idea/
+
+# Archivos temporales de Windows
+Thumbs.db
+Desktop.ini
+
+# Resultados de ejecuciones individuales
+/resultados/exact_bb/
+/resultados/geo_heuristic/
+/resultados/metaheuristic/
+/resultados/integracion/
+/resultados/validaciones/
+/resultados/experimentos_prueba/
+
+# Copias de seguridad
+*_original.py
+*_sin_cache.py
+/resultados/*_version_inicial/
+/resultados/*_sin_cache/
+/resultados/*_ancho_50/
+
+# Archivos comprimidos
+*.zip

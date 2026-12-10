@@ -1,0 +1,37 @@
+{
+    "fecha": "2026-12-09T23:23:07.525064",
+    "sistema_operativo": "Windows-10-10.0.19045-SP0",
+    "procesador": "Intel64 Family 6 Model 58 Stepping 9, GenuineIntel",
+    "version_python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+    "instancias": [
+        10,
+        15,
+        20,
+        25
+    ],
+    "algoritmos": [
+        "exact_bb",
+        "geo_heuristic",
+        "metaheuristic"
+    ],
+    "numero_replicas": 5,
+    "semillas": [
+        42,
+        43,
+        44,
+        45,
+        46
+    ],
+    "tiempo_maximo_bb": 10,
+    "ancho_haz": 10,
+    "iteraciones_maximas": 1500,
+    "punto_referencia": [
+        1.1,
+        1.1,
+        1.1
+    ],
+    "medicion_tiempo": "perf_counter",
+    "medicion_memoria": "tracemalloc",
+    "mediciones_independientes": true,
+    "duracion_total_segundos": 1989.4803074999945
+}

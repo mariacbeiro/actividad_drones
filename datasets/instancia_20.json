@@ -1,0 +1,267 @@
+{
+    "nombre": "instancia_20",
+    "numero_destinos": 20,
+    "semilla": 42,
+    "mapa": {
+        "ancho": 10.0,
+        "alto": 10.0,
+        "unidad": "km"
+    },
+    "hub": {
+        "id": "HUB",
+        "coordenadas": [
+            5.0,
+            5.0
+        ]
+    },
+    "destinos": [
+        {
+            "id": "D1",
+            "coordenadas": [
+                6.366,
+                0.345
+            ]
+        },
+        {
+            "id": "D2",
+            "coordenadas": [
+                2.795,
+                2.287
+            ]
+        },
+        {
+            "id": "D3",
+            "coordenadas": [
+                7.317,
+                6.732
+            ]
+        },
+        {
+            "id": "D4",
+            "coordenadas": [
+                4.235,
+                0.392
+            ]
+        },
+        {
+            "id": "D5",
+            "coordenadas": [
+                0.36,
+                2.049
+            ]
+        },
+        {
+            "id": "D6",
+            "coordenadas": [
+                6.469,
+                5.44
+            ]
+        },
+        {
+            "id": "D7",
+            "coordenadas": [
+                8.032,
+                0.164
+            ]
+        },
+        {
+            "id": "D8",
+            "coordenadas": [
+                7.997,
+                6.942
+            ]
+        },
+        {
+            "id": "D9",
+            "coordenadas": [
+                3.434,
+                1.624
+            ]
+        },
+        {
+            "id": "D10",
+            "coordenadas": [
+                9.481,
+                3.399
+            ]
+        },
+        {
+            "id": "D11",
+            "coordenadas": [
+                8.405,
+                6.017
+            ]
+        },
+        {
+            "id": "D12",
+            "coordenadas": [
+                8.01,
+                7.251
+            ]
+        },
+        {
+            "id": "D13",
+            "coordenadas": [
+                5.355,
+                9.637
+            ]
+        },
+        {
+            "id": "D14",
+            "coordenadas": [
+                3.81,
+                5.51
+            ]
+        },
+        {
+            "id": "D15",
+            "coordenadas": [
+                8.228,
+                6.161
+            ]
+        },
+        {
+            "id": "D16",
+            "coordenadas": [
+                8.545,
+                5.758
+            ]
+        },
+        {
+            "id": "D17",
+            "coordenadas": [
+                7.005,
+                0.549
+            ]
+        },
+        {
+            "id": "D18",
+            "coordenadas": [
+                2.333,
+                2.936
+            ]
+        },
+        {
+            "id": "D19",
+            "coordenadas": [
+                0.882,
+                2.381
+            ]
+        },
+        {
+            "id": "D20",
+            "coordenadas": [
+                1.09,
+                2.824
+            ]
+        }
+    ],
+    "estaciones_recarga": [
+        {
+            "id": "R1",
+            "coordenadas": [
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "id": "R2",
+            "coordenadas": [
+                9.0,
+                1.0
+            ]
+        },
+        {
+            "id": "R3",
+            "coordenadas": [
+                9.0,
+                9.0
+            ]
+        },
+        {
+            "id": "R4",
+            "coordenadas": [
+                1.0,
+                9.0
+            ]
+        }
+    ],
+    "zonas_no_fly": [
+        {
+            "id": "Z1",
+            "tipo": "rectangulo",
+            "vertices": [
+                [
+                    2.0,
+                    4.0
+                ],
+                [
+                    3.5,
+                    4.0
+                ],
+                [
+                    3.5,
+                    6.0
+                ],
+                [
+                    2.0,
+                    6.0
+                ]
+            ]
+        },
+        {
+            "id": "Z2",
+            "tipo": "triangulo",
+            "vertices": [
+                [
+                    6.5,
+                    2.0
+                ],
+                [
+                    8.5,
+                    2.0
+                ],
+                [
+                    7.5,
+                    4.0
+                ]
+            ]
+        },
+        {
+            "id": "Z3",
+            "tipo": "pentagono",
+            "vertices": [
+                [
+                    5.5,
+                    8.0
+                ],
+                [
+                    7.0,
+                    7.5
+                ],
+                [
+                    7.5,
+                    8.5
+                ],
+                [
+                    6.5,
+                    9.5
+                ],
+                [
+                    5.0,
+                    9.0
+                ]
+            ]
+        }
+    ],
+    "bateria": {
+        "capacidad": 100.0,
+        "inicial": 100.0,
+        "consumo_por_km": 5.0,
+        "factor_viento": 0.1
+    },
+    "restricciones": {
+        "margen_seguridad": 0.1,
+        "distancia_minima_puntos": 0.2
+    }
+}
